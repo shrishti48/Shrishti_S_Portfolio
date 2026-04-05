@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shrishti | Automation + AI Engineer</title>
+  <meta
+    name="description"
+    content="Shrishti is an Automation Engineer building AI-powered testing systems across API, gRPC, and performance testing."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(11, 24, 40, 0.78);
+      --panel-strong: rgba(17, 34, 56, 0.96);
+      --text: #ecf4ff;
+      --muted: #a7bdd8;
+      --line: rgba(152, 201, 255, 0.16);
+      --accent: #6ee7b7;
+      --accent-2: #7dd3fc;
+      --accent-3: #f59e0b;
+      --shadow: 0 24px 80px rgba(2, 8, 23, 0.45);
+      --radius: 24px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.2), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(110, 231, 183, 0.16), transparent 24%),
+        radial-gradient(circle at 60% 70%, rgba(245, 158, 11, 0.08), transparent 22%),
+        linear-gradient(180deg, #08111d 0%, #07111f 45%, #040913 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 92%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      padding: 24px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      margin-top: 10px;
+      background: rgba(7, 17, 31, 0.48);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .contact-links a:hover,
+    .contact-links a:focus-visible {
+      color: var(--accent-2);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      padding: 72px 0 48px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .section-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 42px;
+      animation: rise 700ms ease-out both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(110, 231, 183, 0.08);
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.02;
+    }
+
+    h1 {
+      margin-top: 24px;
+      font-size: clamp(3rem, 8vw, 5.7rem);
+      letter-spacing: -0.05em;
+    }
+
+    .accent {
+      color: var(--accent-2);
+    }
+
+    .hero-copy p {
+      max-width: 52ch;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #04111d;
+    }
+
+    .button.secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .hero-panel {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      animation: rise 700ms ease-out 120ms both;
+    }
+
+    .signal {
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(125, 211, 252, 0.12);
+    }
+
+    .signal-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .signal-value {
+      margin-top: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+    }
+
+    .signal p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #dff3ff;
+      font-size: 0.92rem;
+    }
+
+    .layout {
+      display: grid;
+      gap: 24px;
+    }
+
+    .section-card {
+      padding: 32px;
+      animation: rise 700ms ease-out both;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-kicker {
+      color: var(--accent-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+    }
+
+    .about-copy {
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+
+    .project-grid,
+    .skill-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(17, 34, 56, 0.96), rgba(9, 21, 35, 0.96));
+      border: 1px solid rgba(152, 201, 255, 0.14);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-5px);
+      border-color: rgba(110, 231, 183, 0.34);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .resume-block {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .resume-block p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .resume-placeholder {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px dashed rgba(125, 211, 252, 0.3);
+      background: rgba(125, 211, 252, 0.05);
+    }
+
+    .resume-placeholder strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.08rem;
+    }
+
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .resume-link:hover,
+    .resume-link:focus-visible {
+      color: var(--accent-2);
+      border-color: rgba(125, 211, 252, 0.5);
+    }
+
+    .skill-block {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .skill-block h3 {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .skill-block p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-copy p,
+    .contact-links {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer {
+      padding: 26px 8px 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .contact-card,
+      .resume-grid,
+      .project-grid,
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        border-radius: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(calc(100% - 20px), var(--max-width));
+      }
+
+      .nav {
+        padding: 16px 18px;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .section-card {
+        padding: 24px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">Shrishti</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">SDET | Java | Python | Automation</span>
+          <h1>Hi, I'm <span class="accent">Shrishti</span>.</h1>
+          <p>
+            SDET with 3 years of hands-on experience across Java, Python, Pytest, Selenium,
+            Playwright, Rest Assured, Django, API automation, Robot Framework, Azure, Git,
+            Jenkins, Copilot, and modern quality engineering workflows.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#resume">View Resume</a>
+            <a class="button secondary" href="#contact">Let's Connect</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Highlights">
+          <div class="signal">
+            <div class="signal-label">Current focus</div>
+            <div class="signal-value">Scalable SDET systems</div>
+            <p>Building dependable UI and API automation, improving CI workflows, and exploring AI-assisted quality engineering with a practical product mindset.</p>
+          </div>
+          <div class="stack" aria-label="Core tools">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">Pytest</span>
+            <span class="tag">Robot Framework</span>
+            <span class="tag">Azure</span>
+            <span class="tag">Jenkins</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="layout">
+        <section class="section-card" id="about">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">About</div>
+              <h2>Engineering quality with ownership and curiosity</h2>
+            </div>
+          </div>
+          <p class="about-copy">
+            With a solid foundation in software engineering and 3 years of hands-on experience,
+            I’m focused on building efficient solutions and growing continuously as an engineer.
+            My journey started with an internship and industrial training, then evolved through
+            professional experience in software engineering and test automation where I worked
+            across APIs, automation frameworks, web technologies, and Agile delivery. I enjoy
+            solving challenging problems, improving engineering quality, and using tools like
+            Python, Java, Selenium, Playwright, Robot Framework, and CI/CD systems to create
+            practical, scalable solutions for real teams.
+          </p>
+        </section>
+
+        <section class="section-card" id="resume">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Resume</div>
+              <h2>Resume placeholder</h2>
+            </div>
+          </div>
+          <div class="resume-grid">
+            <article class="resume-block">
+              <p>
+                You can use the preview option to open the hosted version in the browser, or use
+                the download option to save the PDF file that is already part of this project.
+              </p>
+            </article>
+            <article class="resume-block resume-placeholder">
+              <div>
+                <strong>Resume Options</strong>
+                <span>Preview online or download the local PDF.</span>
+                <div class="resume-actions">
+                  <a class="resume-link" href="https://6sg7jv.staticfast.com" target="_blank" rel="noreferrer">Preview Resume</a>
+                  <a class="resume-link" href="./Shrishti_S_CV.pdf" download="Shrishti_S_CV.pdf">Download PDF</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card" id="projects">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Projects</div>
+              <h2>Selected builds</h2>
+            </div>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/qa-test-agent" target="_blank" rel="noreferrer">QA Test Agent</a></h3>
+              <p>Private AI-assisted QA project focused on analyzing changes, suggesting test coverage, and helping teams catch gaps earlier.</p>
+              <div class="stack">
+                <span class="tag">AI</span>
+                <span class="tag">QA</span>
+                <span class="tag">Private Repo</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/thirukural_of_the_day" target="_blank" rel="noreferrer">திருக்குறள் · Thirukkural PWA</a></h3>
+              <p>Daily Thirukkural in Tamil with meaning, built as a Progressive Web App with offline support and a deployment path toward Play Store release.</p>
+              <div class="stack">
+                <span class="tag">PWA</span>
+                <span class="tag">Tamil</span>
+                <span class="tag">Play Store Ready</span>
+              </div>
+              <a class="project-link" href="https://github.com/shrishti48/thirukural_of_the_day" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+
+            <article class="project-card">
+              <h3>Social Media Project</h3>
+              <p>Social media-style application work focused on building user-facing flows, content interactions, and backend-connected features.</p>
+              <div class="stack">
+                <span class="tag">Web App</span>
+                <span class="tag">Frontend</span>
+                <span class="tag">Backend</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/Fake-emotion-detection-for-happy" target="_blank" rel="noreferrer">Fake Emotion Detection for Happy</a></h3>
+              <p>Computer vision project focused on identifying fake versus genuine happy facial expressions through notebook-based experimentation.</p>
+              <div class="stack">
+                <span class="tag">Face Detection</span>
+                <span class="tag">ML</span>
+                <span class="tag">Jupyter</span>
+              </div>
+              <a class="project-link" href="https://github.com/shrishti48/Fake-emotion-detection-for-happy" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/color_detection_opencv_python" target="_blank" rel="noreferrer">Color Detection with OpenCV</a></h3>
+              <p>Python and OpenCV project for identifying and classifying colors in images as a practical computer vision exercise.</p>
+              <div class="stack">
+                <span class="tag">Color Detection</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Python</span>
+              </div>
+              <a class="project-link" href="https://github.com/shrishti48/color_detection_opencv_python" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/TodoBucket-Backend" target="_blank" rel="noreferrer">To Do App Backend</a></h3>
+              <p>Backend service for a to-do application, focused on task management flows and core API-side functionality.</p>
+              <div class="stack">
+                <span class="tag">To Do</span>
+                <span class="tag">Backend</span>
+                <span class="tag">API</span>
+              </div>
+              <a class="project-link" href="https://github.com/shrishti48/TodoBucket-Backend" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+
+            <article class="project-card">
+              <h3><a href="https://github.com/shrishti48/Exploratory-data-analysis-Terrorism" target="_blank" rel="noreferrer">Exploratory Data Analysis Terrorism</a></h3>
+              <p>Data analysis project exploring terrorism-related datasets to uncover patterns, trends, and insights through notebook-based analysis.</p>
+              <div class="stack">
+                <span class="tag">Data Analysis</span>
+                <span class="tag">Jupyter</span>
+                <span class="tag">Python</span>
+              </div>
+              <a class="project-link" href="https://github.com/shrishti48/Exploratory-data-analysis-Terrorism" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card" id="skills">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Skills</div>
+              <h2>Core capabilities</h2>
+            </div>
+          </div>
+          <div class="skill-grid">
+            <article class="skill-block">
+              <h3>Programming & Frameworks</h3>
+              <p>Java, Python, Django, Spring Boot, Selenium, Playwright, Pytest, Rest Assured, and Robot Framework.</p>
+            </article>
+            <article class="skill-block">
+              <h3>Testing & Automation</h3>
+              <p>API automation, UI automation, REST APIs, gRPC, BDD, Cucumber, Postman, test execution, and quality engineering workflows.</p>
+            </article>
+            <article class="skill-block">
+              <h3>Platforms & Tools</h3>
+              <p>Azure, AWS, Git, GitLab, Jenkins, Jira, SQL, PostgreSQL, MongoDB, Copilot, and CI/CD pipeline practices.</p>
+            </article>
+            <article class="skill-block">
+              <h3>Web & Professional Practice</h3>
+              <p>HTML, CSS, JavaScript, React, Agile methodology, microservices, OOP, Generative AI, and Google Gen-AI certification.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card" id="contact">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Contact</div>
+              <h2>Let’s build better testing systems</h2>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-copy">
+              <p>
+                If you’re building modern QA workflows, scaling test automation, or exploring
+                AI-assisted engineering, I’d love to connect.
+              </p>
+            </div>
+            <div class="contact-links">
+              <a href="https://github.com/shrishti48" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/shrishti-s48/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="mailto:shrishtisathyanarayana@gmail.com">Email</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Built by Shrishti for automation, performance, and AI-driven quality engineering.
+    </footer>
+  </div>
+</body>
+</html>
